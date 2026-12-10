@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marina Esteban Rodríguez · Curriculum Vitae</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #ffffff;
+      --stone: #eae6df;
+      --wine: #6e1e2a;
+      --muted: #77736d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: grid;
+      justify-items: center;
+    }
+
+    .page {
+      width: min(210mm, calc(100% - 32px));
+      min-height: 297mm;
+      padding: 12mm 13mm 10mm;
+      background: var(--paper);
+    }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 39mm;
+      gap: 8mm;
+      align-items: end;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 6mm;
+    }
+
+    .identity {
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0 0 3mm;
+      font-size: 30px;
+      line-height: .96;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .profile-edit {
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+      color: var(--wine);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .profile-edit::before {
+      width: 8mm;
+      height: 2px;
+      background: var(--wine);
+      content: "";
+    }
+
+    .speciality {
+      margin: 2mm 0 0;
+      color: var(--muted);
+      font-size: 8.5px;
+      letter-spacing: .04em;
+    }
+
+    .portrait {
+      display: block;
+      width: 39mm;
+      height: 46mm;
+      border: 1px solid var(--ink);
+      background: var(--stone);
+      object-fit: cover;
+      object-position: center 32%;
+      filter: grayscale(1);
+    }
+
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 49mm minmax(0, 1fr);
+      gap: 8mm;
+      padding-top: 6mm;
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--ink);
+      padding-right: 5mm;
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .section {
+      margin: 0 0 5mm;
+      break-inside: avoid;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 14mm 1fr;
+      align-items: baseline;
+      margin: 0 0 2.5mm;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 1.4mm;
+    }
+
+    .section-index {
+      color: var(--wine);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 9px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .contact-item {
+      margin-bottom: 2.4mm;
+      font-size: 7.6px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-label,
+    .tag-label {
+      display: block;
+      margin-bottom: .5mm;
+      color: var(--muted);
+      font-size: 6.4px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .education-item {
+      position: relative;
+      margin-bottom: 2.8mm;
+      padding-left: 10mm;
+      font-size: 7.4px;
+      line-height: 1.35;
+    }
+
+    .education-year {
+      position: absolute;
+      left: 0;
+      width: 8.5mm;
+      color: var(--wine);
+      font-size: 6.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .education-item strong,
+    .education-item em {
+      display: block;
+    }
+
+    .education-item em {
+      color: var(--muted);
+      font-style: normal;
+    }
+
+    .tag-group {
+      margin-bottom: 2.5mm;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1mm;
+    }
+
+    .tag {
+      border: 1px solid var(--ink);
+      padding: 1.1mm 1.5mm;
+      font-size: 6.3px;
+      line-height: 1.05;
+    }
+
+    .about-text {
+      margin: 0;
+      font-size: 8px;
+      line-height: 1.52;
+      text-align: left;
+    }
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: 28mm minmax(0, 1fr);
+      gap: 3mm;
+      margin-bottom: 3.2mm;
+      break-inside: avoid;
+    }
+
+    .experience-meta {
+      border-right: 1px solid var(--stone);
+      padding-right: 2.5mm;
+    }
+
+    .experience-date {
+      display: block;
+      margin-bottom: 1mm;
+      color: var(--wine);
+      font-size: 6.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .experience-company {
+      font-size: 6.6px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .experience-role {
+      margin: 0 0 1mm;
+      font-size: 8px;
+      line-height: 1.15;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+
+    .experience-detail {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .experience-detail li {
+      position: relative;
+      margin-bottom: .6mm;
+      padding-left: 2.5mm;
+      font-size: 7px;
+      line-height: 1.32;
+    }
+
+    .experience-detail li::before {
+      position: absolute;
+      top: 1mm;
+      left: 0;
+      width: 1mm;
+      height: 1mm;
+      background: var(--wine);
+      content: "";
+    }
+
+    .recommendation {
+      margin-top: 2.5mm;
+      border: 1px solid var(--stone);
+      border-left: 2px solid var(--wine);
+      padding: 2mm 2.5mm;
+      background: #fdfcf9;
+      break-inside: avoid;
+    }
+
+    .recommendation strong {
+      display: block;
+      margin-bottom: .8mm;
+      color: var(--wine);
+      font-size: 6.7px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .recommendation p {
+      margin: 0;
+      font-size: 6.6px;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        width: 100%;
+        min-height: 0;
+        padding: 24px 20px;
+      }
+
+      .masthead {
+        grid-template-columns: minmax(0, 1fr) 95px;
+        gap: 14px;
+      }
+
+      h1 {
+        font-size: clamp(20px, 6vw, 30px);
+      }
+
+      .portrait {
+        width: 95px;
+        height: 130px;
+      }
+
+      .cv-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+
+      .sidebar {
+        border-top: 1px solid var(--ink);
+        border-right: 0;
+        padding: 5mm 0 0;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      html,
+      body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        background: var(--paper);
+      }
+
+      body {
+        display: block;
+      }
+
+      .page {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 12mm 13mm 10mm;
+        overflow: hidden;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .cv-grid {
+        gap: 7mm;
+        padding-top: 5mm;
+      }
+
+      .section {
+        margin-bottom: 4mm;
+      }
+
+      .experience-item {
+        margin-bottom: 2.6mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="page" aria-label="Curriculum Vitae de Marina Esteban Rodríguez">
+    <header class="masthead">
+      <div class="identity">
+        <h1>Marina Esteban Rodríguez</h1>
+        <div class="profile-edit">The Profile Edit · Hospitality &amp; Tourism</div>
+        <p class="speciality">Máster en Dirección Turística · Gestión Hotelera &amp; Front-Office</p>
+      </div>
+      <img class="portrait" src="imagenes/foto%20cv.png" alt="Fotografía de Marina Esteban Rodríguez">
+    </header>
+
+    <div class="cv-grid">
+      <aside class="sidebar">
+        <section class="section">
+          <h2 class="section-heading">
+            <span class="section-index">01 /</span>
+            <span class="section-title">Contacto</span>
+          </h2>
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            marina.estebanrodriguez@alum.uca.es
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Teléfono</span>
+            +34 640 08 16 98
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Ubicación</span>
+            Jerez de la Frontera, Cádiz
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Movilidad</span>
+            Disponibilidad total · Vehículo propio
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-heading">
+            <span class="section-index">02 /</span>
+            <span class="section-title">Educación</span>
+          </h2>
+          <div class="education-item">
+            <span class="education-year">2026<br>— Presente</span>
+            <strong>Máster Universitario en Dirección Turística</strong>
+            <em>Universidad de Cádiz (UCA)</em>
+          </div>
+          <div class="education-item">
+            <span class="education-year">2021<br>— 2026</span>
+            <strong>Grado Universitario en Turismo</strong>
+            <em>Universidad de Cádiz (UCA)</em>
+          </div>
+          <div class="education-item">
+            <span class="education-year">2019<br>— 2021</span>
+            <strong>Bachillerato</strong>
+            <em>I.E.S. Carlos Cano · Los Barrios</em>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-heading">
+            <span class="section-index">03 /</span>
+            <span class="section-title">Idiomas &amp; Skills</span>
+          </h2>
+          <div class="tag-group">
+            <span class="tag-label">Idiomas</span>
+            <div class="tags">
+              <span class="tag">Español · Nativo</span>
+              <span class="tag">Inglés · B2 Avanzado</span>
+              <span class="tag">Alemán · A2 Básico</span>
+            </div>
+          </div>
+          <div class="tag-group">
+            <span class="tag-label">Software Hotelero</span>
+            <div class="tags">
+              <span class="tag">Opera PMS</span>
+              <span class="tag">SAP</span>
+              <span class="tag">WinHotel</span>
+            </div>
+          </div>
+          <div class="tag-group">
+            <span class="tag-label">Herramientas &amp; Gestión</span>
+            <div class="tags">
+              <span class="tag">Microsoft Office</span>
+              <span class="tag">Google Workspace</span>
+              <span class="tag">Canva</span>
+              <span class="tag">Trabajo en equipo</span>
+              <span class="tag">Resolución de incidencias</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section class="section">
+          <h2 class="section-heading">
+            <span class="section-index">04 /</span>
+            <span class="section-title">Sobre mí</span>
+          </h2>
+          <p class="about-text">Graduada en Turismo y actualmente cursando el Máster en Dirección Turística. Cuento con experiencia en recepción de hotel, atención al cliente y resolución de incidencias durante la estancia. Me defino como una persona responsable, educada, dinámica y con gran capacidad de adaptación al trabajo en equipo. Busco seguir desarrollando mi carrera profesional en el sector hotelero y aportar valor en la gestión operativa y el trato con el huésped.</p>
+        </section>
+
+        <section class="section">
+          <h2 class="section-heading">
+            <span class="section-index">05 /</span>
+            <span class="section-title">Experiencia profesional</span>
+          </h2>
+          <article class="experience-item">
+            <div class="experience-meta">
+              <span class="experience-date">Jul 2026 — Oct 2026</span>
+              <span class="experience-company">Hotel Wawa Tarifa (Senator)</span>
+            </div>
+            <div>
+              <h3 class="experience-role">Recepcionista de Hotel</h3>
+              <ul class="experience-detail">
+                <li>Gestión del ciclo integral del huésped (check-in, check-out, cobros y facturación) en apertura de hotel en temporada alta.</li>
+                <li>Atención directa al cliente nacional e internacional y resolución proactiva de incidencias.</li>
+                <li>Coordinación interna con Pisos, Mantenimiento y F&amp;B para garantizar la excelencia en el servicio.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="experience-item">
+            <div class="experience-meta">
+              <span class="experience-date">Mar 2026 — Jun 2026</span>
+              <span class="experience-company">Hotel NH Campo de Gibraltar</span>
+            </div>
+            <div>
+              <h3 class="experience-role">Recepcionista · Prácticas Académicas</h3>
+              <ul class="experience-detail">
+                <li>Ejecución de tareas de Front-Office, soporte administrativo en reservas y gestión de entradas y salidas.</li>
+                <li>Atención telefónica y presencial orientada al cliente corporativo y vacacional.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="experience-item">
+            <div class="experience-meta">
+              <span class="experience-date">Jun 2025 — Sep 2026</span>
+              <span class="experience-company">Hotel Fairmont La Hacienda</span>
+            </div>
+            <div>
+              <h3 class="experience-role">Royal Service Agent</h3>
+              <ul class="experience-detail">
+                <li>Recepción y gestión centralizada de comunicaciones internas y externas de huéspedes en entorno de lujo.</li>
+                <li>Atención telefónica de alto nivel y resolución ágil e inmediata de peticiones, dudas e incidencias.</li>
+                <li>Coordinación directa con departamentos clave para asegurar tiempos de respuesta óptimos.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="experience-item">
+            <div class="experience-meta">
+              <span class="experience-date">Ene 2024</span>
+              <span class="experience-company">FITUR Madrid · Mancomunidad del Campo de Gibraltar</span>
+            </div>
+            <div>
+              <h3 class="experience-role">Informadora Turística · FITUR</h3>
+              <ul class="experience-detail">
+                <li>Representación institucional del destino Campo de Gibraltar en el stand de Cádiz en la Feria Internacional de Turismo.</li>
+                <li>Promoción activa e información turística especializada a visitantes, profesionales del sector y medios.</li>
+              </ul>
+            </div>
+          </article>
+          <aside class="recommendation">
+            <strong>Carta de recomendación disponible</strong>
+            <p>Avalada por Mª del Valle Belizón Cabello, Responsable del Departamento de Turismo de la Mancomunidad de Municipios del Campo de Gibraltar, destacando responsabilidad, iniciativa y excelencia en atención al público.</p>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </article>
+</body>
+</html>
