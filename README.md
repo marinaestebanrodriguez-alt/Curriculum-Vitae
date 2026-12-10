@@ -1,26 +1,15 @@
-# Curriculum-Vitae
-Marina Esteban Rodríguez
-Actúa como un diseñador gráfico especializado en identidad visual de moda editorial. Quiero que diseñes el contenido y la estructura visual de mi Currículum Vitae inspirándote estrictamente en la estética minimalista, juvenil y contemporánea de la web de Stradivarius (https://www.stradivarius.com/es/).
+Actúa como un diseñador gráfico especializado en identidad visual de moda editorial. Quiero que diseñes únicamente la plantilla visual de un Currículum Vitae inspirándote estrictamente en la estética minimalista, juvenil y contemporánea de la web de Stradivarius (https://www.stradivarius.com/es/). 
 
-Sigue estas directrices de diseño y estructura:
-1. Paleta de colores y estilo: Fondo blanco puro (#FFFFFF), texto principal en negro carbón (#111111) y acentos sutiles en tonos neutros de temporada (piedra, crudo, marrón tostado o burdeos). Mucho espacio en blanco, líneas divisorias muy finas (1px) y cero elementos recargados.
-2. Tipografía y jerarquía: Usa un estilo limpio sans-serif moderno. El encabezado debe llevar mi nombre en grande y en mayúsculas con un ligero espaciado entre letras, acompañado de un subtítulo breve estilo editorial (como "THE PROFILE EDIT" o mi titular profesional).
-3. Numeración estilo catálogo: Organiza las secciones del CV utilizando índices numerados minimalistas como en el menú de Stradivarius:
-   - 01 / SOBRE MÍ (Resumen profesional breve, directo y con actitud)
-   - 02 / EXPERIENCIA (Puestos, empresas, fechas y logros clave en viñetas limpias)
-   - 03 / FORMACIÓN (Títulos académicos e instituciones)
-   - 04 / SKILLS & IDIOMAS (Etiquetas tipo "tags" de tienda online con bordes finos)
-   - 05 / CONTACTO (Teléfono, correo, LinkedIn y ubicación)
-4. Formato de entrega: Entrégame el resultado en código HTML y CSS limpio en un solo archivo listo para abrir en el navegador e imprimir en formato A4 (una sola página), incluyendo un espacio reservado para una foto de perfil en blanco y negro con estética urbana/editorial.
+No me pidas mis datos ni redactes contenido personalizado; utiliza textos de ejemplo cortos o marcadores de posición (tipo [Nombre], [Puesto], etc.) para que yo pueda rellenarlo después.
 
-Aquí tienes mis datos para rellenar el CV:
-- Nombre completo: [Tu nombre y apellidos]
-- Titular profesional: [Ej. Graduada en Turismo / Especialista en Marketing Digital]
-- Ubicación: [Tu ciudad]
-- Email: [Tu correo electrónico]
-- Teléfono: [Tu teléfono]
-- LinkedIn / Portfolio: [Tu enlace]
-- Sobre mí: [2-3 líneas sobre tu perfil y objetivos]
-- Experiencia laboral: [Puesto, empresa, fechas y 2 logros o funciones por puesto]
-- Formación académica: [Título, universidad/centro y años]
-- Habilidades e idiomas: [Lista de competencias e idiomas con su nivel]
+Sigue estas directrices exactas de diseño y maquetación:
+1. Paleta de colores y estilo: Fondo blanco puro (#FFFFFF), texto principal en negro carbón (#111111) y acentos sutiles en tonos neutros de temporada (piedra #EAE6DF, crudo o burdeos #6E1E2A). Mucho espacio en blanco, líneas divisorias muy finas (1px) y cero elementos recargados.
+2. Tipografía y jerarquía: Usa fuentes sans-serif limpias y modernas (como Helvetica Neue, Inter o Arial). El encabezado debe llevar el nombre en grande, en mayúsculas y con ligero espaciado entre letras (letter-spacing), acompañado de un subtítulo breve estilo editorial ("THE PROFILE EDIT").
+3. Numeración estilo catálogo: Organiza la estructura del CV en una cuadrícula asimétrica limpia utilizando índices numerados minimalistas como en el menú de Stradivarius:
+   - 01 / SOBRE MÍ
+   - 02 / EXPERIENCIA
+   - 03 / FORMACIÓN
+   - 04 / SKILLS & IDIOMAS (diseñados como pequeñas etiquetas tipo "tags" de tienda online con bordes finos de 1px)
+   - 05 / CONTACTO
+4. Fotografía: Incluye un recuadro estilizado reservado para una foto de perfil en blanco y negro con estética urbana/editorial.
+5. Formato de entrega: Entrégame el resultado en código HTML y CSS puro dentro de un único archivo listo para abrir en el navegador e imprimir perfectamente en una sola hoja A4 (incluye estilos @media print para que no se descuadre al guardar como PDF).
