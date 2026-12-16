@@ -37,6 +37,7 @@
       min-height: 297mm;
       padding: 12mm 13mm 10mm;
       background: var(--paper);
+      animation: page-arrive 700ms cubic-bezier(.2, .75, .25, 1) both;
     }
 
     .masthead {
@@ -46,6 +47,7 @@
       align-items: end;
       border-bottom: 1px solid var(--ink);
       padding-bottom: 6mm;
+      animation: slide-in 700ms 100ms both;
     }
 
     .identity {
@@ -77,6 +79,8 @@
       height: 2px;
       background: var(--wine);
       content: "";
+      transform-origin: left;
+      animation: line-grow 800ms 500ms both;
     }
 
     .speciality {
@@ -95,6 +99,13 @@
       object-fit: cover;
       object-position: center 32%;
       filter: grayscale(1);
+      animation: portrait-float 5s ease-in-out 900ms infinite;
+      transition: filter 350ms ease, transform 350ms ease;
+    }
+
+    .portrait:hover {
+      filter: grayscale(0);
+      transform: translateY(-4px) rotate(1deg);
     }
 
     .cv-grid {
@@ -204,6 +215,13 @@
       padding: 1.1mm 1.5mm;
       font-size: 6.3px;
       line-height: 1.05;
+      transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-2px);
+      background: var(--wine);
+      color: var(--paper);
     }
 
     .about-text {
@@ -219,6 +237,11 @@
       gap: 3mm;
       margin-bottom: 3.2mm;
       break-inside: avoid;
+      transition: transform 220ms ease;
+    }
+
+    .experience-item:hover {
+      transform: translateX(3px);
     }
 
     .experience-meta {
@@ -262,6 +285,11 @@
       padding-left: 2.5mm;
       font-size: 7px;
       line-height: 1.32;
+      transition: transform 180ms ease;
+    }
+
+    .experience-detail li:hover {
+      transform: translateX(3px);
     }
 
     .experience-detail li::before {
@@ -296,6 +324,195 @@
       margin: 0;
       font-size: 6.6px;
       line-height: 1.35;
+    }
+
+    @keyframes page-arrive {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slide-in {
+      from {
+        opacity: 0;
+        transform: translateX(-16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes line-grow {
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes portrait-float {
+      0%,
+      100% {
+        translate: 0 0;
+      }
+
+      50% {
+        translate: 0 -5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .motion-ready .sidebar .section:nth-child(1) {
+        --section-delay: 80ms;
+      }
+
+      .motion-ready .sidebar .section:nth-child(2) {
+        --section-delay: 240ms;
+      }
+
+      .motion-ready .sidebar .section:nth-child(3) {
+        --section-delay: 400ms;
+      }
+
+      .motion-ready .main .section:nth-child(1) {
+        --section-delay: 160ms;
+      }
+
+      .motion-ready .main .section:nth-child(2) {
+        --section-delay: 320ms;
+      }
+
+      .motion-ready .section {
+        opacity: 0;
+        transform: translateY(42px) scale(.95);
+        filter: blur(4px);
+        transition: opacity 700ms ease, transform 800ms cubic-bezier(.2, .75, .25, 1), filter 700ms ease;
+        transition-delay: var(--section-delay, 0ms);
+        will-change: opacity, transform, filter;
+      }
+
+      .motion-ready .sidebar .section:nth-child(odd) {
+        transform: translateX(-60px) rotate(-1.5deg) scale(.95);
+      }
+
+      .motion-ready .sidebar .section:nth-child(even) {
+        transform: translateX(60px) rotate(1.5deg) scale(.95);
+      }
+
+      .motion-ready .main .section:nth-child(odd) {
+        transform: translateX(60px) rotate(1deg) scale(.95);
+      }
+
+      .motion-ready .main .section:nth-child(even) {
+        transform: translateX(-60px) rotate(-1deg) scale(.95);
+      }
+
+      .motion-ready .sidebar .section.is-visible,
+      .motion-ready .main .section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+
+      .motion-ready .section-heading,
+      .motion-ready .contact-item,
+      .motion-ready .education-item,
+      .motion-ready .tag-group,
+      .motion-ready .about-text,
+      .motion-ready .experience-item,
+      .motion-ready .recommendation,
+      .motion-ready .experience-detail li {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 450ms ease, transform 550ms cubic-bezier(.2, .75, .25, 1);
+      }
+
+      .motion-ready .section.is-visible .section-heading,
+      .motion-ready .section.is-visible .contact-item,
+      .motion-ready .section.is-visible .education-item,
+      .motion-ready .section.is-visible .tag-group,
+      .motion-ready .section.is-visible .about-text,
+      .motion-ready .section.is-visible .experience-item,
+      .motion-ready .section.is-visible .recommendation,
+      .motion-ready .section.is-visible .experience-detail li {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .motion-ready .section.is-visible .experience-item:hover {
+        transform: translateX(3px);
+      }
+
+      .motion-ready .section.is-visible .experience-detail li:hover {
+        transform: translate(3px, 0);
+      }
+
+      .motion-ready .section.is-visible .section-heading {
+        transition-delay: 120ms;
+      }
+
+      .motion-ready .contact-item:nth-of-type(2),
+      .motion-ready .education-item:nth-of-type(2),
+      .motion-ready .tag-group:nth-of-type(2),
+      .motion-ready .experience-item:nth-of-type(2) {
+        transition-delay: 180ms;
+      }
+
+      .motion-ready .contact-item:nth-of-type(3),
+      .motion-ready .education-item:nth-of-type(3),
+      .motion-ready .tag-group:nth-of-type(3),
+      .motion-ready .experience-item:nth-of-type(3) {
+        transition-delay: 280ms;
+      }
+
+      .motion-ready .contact-item:nth-of-type(4),
+      .motion-ready .education-item:nth-of-type(4),
+      .motion-ready .experience-item:nth-of-type(4) {
+        transition-delay: 380ms;
+      }
+
+      .motion-ready .contact-item:nth-of-type(5),
+      .motion-ready .experience-item:nth-of-type(5) {
+        transition-delay: 480ms;
+      }
+
+      .motion-ready .experience-detail li:nth-child(1) {
+        transition-delay: 120ms;
+      }
+
+      .motion-ready .experience-detail li:nth-child(2) {
+        transition-delay: 220ms;
+      }
+
+      .motion-ready .experience-detail li:nth-child(3) {
+        transition-delay: 320ms;
+      }
+
+      .motion-ready .about-text,
+      .motion-ready .recommendation {
+        transition-delay: 180ms;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
 
     @media (max-width: 700px) {
@@ -367,6 +584,23 @@
 
       .section {
         margin-bottom: 4mm;
+      }
+
+      .page,
+      .masthead,
+      .portrait {
+        animation: none;
+        transform: none;
+      }
+
+      .motion-ready .sidebar .section:nth-child(n),
+      .motion-ready .main .section:nth-child(n),
+      .motion-ready .section * {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+        will-change: auto;
       }
 
       .experience-item {
@@ -543,5 +777,23 @@
       </main>
     </div>
   </article>
+  <script>
+    const sections = document.querySelectorAll(".section");
+
+    if ("IntersectionObserver" in window) {
+      document.documentElement.classList.add("motion-ready");
+
+      const sectionObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      sections.forEach((section) => sectionObserver.observe(section));
+    }
+  </script>
 </body>
 </html>

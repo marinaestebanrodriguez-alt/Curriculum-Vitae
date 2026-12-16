@@ -17,7 +17,7 @@ Formato de entrega: Entrégame el resultado en código HTML y CSS puro dentro de
 ---
 
 ## 01 / CONTACTO
-* **Email:** marina.estebanrodriguez@alum.uca.es
+* **Email:** marina.estebanrodriguez@alum.uc                                                                                    a.es
 * **Teléfono:** +34 640 08 16 98
 * **Ubicación:** Jerez de la Frontera, Cádiz
 * **Movilidad:** Disponibilidad total · Vehículo propio
